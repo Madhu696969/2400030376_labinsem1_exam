@@ -20,24 +20,17 @@ public class ClientDemo
         r.setDate(new Date());
         r.setStatus("Open");
         session.persist(r);
-
         tx.commit();
         System.out.println("Record Inserted");
-
         Transaction tx2 = session.beginTransaction();
-
         String hql = "update Restaurant set name=:n, status=:s where id=:i";
-
         Query q = session.createQuery(hql);
         q.setParameter("n","XYZ Restaurant");
         q.setParameter("s","Closed");
         q.setParameter("i",1);
-
         int rows = q.executeUpdate();
-
         tx2.commit();
         System.out.println(rows + " record updated");
-
         session.close();
         sf.close();
     }
